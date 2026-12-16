@@ -20,7 +20,7 @@ pip install -r requirements.txt
 # 1. 数据：下载 release 中的 naiwa-lora-final.zip，解压到 ../data/
 unzip naiwa-lora-final.zip -d ../data/      # 得到 ../data/LoRA最终数据集/
 
-# 2. 预计算（约 13GB 显存即可）
+# 2. 预计算（单卡，约 13GB 显存；24GB 卡建议加 --batch_size 4）
 python precompute.py --data_root ../data/LoRA最终数据集 --cache_dir ../cache/res1024 --resolution 1024
 
 # 3. 训练
@@ -36,7 +36,43 @@ python infer.py --lora ../outputs/naiwa-r32/final --split test --data_root ../da
   --out_dir ../outputs/naiwa-r32/test_vis --compare_base
 ```
 
-显存参考（估算，未实测）：1024 分辨率时每个样本约 8.7k token，开启梯度检查点后建议使用 40GB 以上显存（A100/A800 等）。24GB 显卡可以用 `--resolution 768` 或 `512` 重新预计算（换一个 cache_dir），也可以加 `--use_8bit_adam`。
+## 显存与耗时（RTX 3090 24GB，估算，未实测）
+
+训练时显卡上只有 4B transformer（bf16 约 7.7GB）。文本 embedding 和 latent 都已预计算。梯度检查点默认开启。
+
+| 分辨率 | 单卡显存 | 每样本耗时 | 3000 步：单卡 | 3000 步：4 卡 |
+|---|---|---|---|---|
+| 512 | 约 13GB | 约 2.5s | 约 8h | 约 2h |
+| 768 | 约 15GB | 约 5s | 约 17h | 约 4.5h |
+| 1024 | 约 17–20GB（偏紧） | 约 10s | 约 33h | 约 8h |
+
+正式训练前，先用 `--max_train_steps 20` 试跑，以进度条的每步耗时和 `nvidia-smi` 的显存峰值为准。推理时 `infer.py --resolution` 应与训练分辨率一致。
+
+### 单卡 3090
+
+```bash
+python precompute.py --data_root ../data/LoRA最终数据集 --cache_dir ../cache/res512 --resolution 512 --batch_size 4
+
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True accelerate launch train_lora.py \
+  --data_root ../data/LoRA最终数据集 --cache_dir ../cache/res512 --output_dir ../outputs/naiwa-r32-512 \
+  --max_train_steps 1500 --val_loss_steps 500 --val_loss_max_samples 24 --validate_at_start
+```
+
+### 4 卡 3090（数据并行，代码无需修改）
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python precompute.py --data_root ../data/LoRA最终数据集 \
+  --cache_dir ../cache/res768 --resolution 768 --batch_size 4
+
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True accelerate launch \
+  --multi_gpu --num_processes 4 --mixed_precision bf16 train_lora.py \
+  --data_root ../data/LoRA最终数据集 --cache_dir ../cache/res768 --output_dir ../outputs/naiwa-r32-768 \
+  --gradient_accumulation_steps 1 --val_loss_max_samples 24 --validate_at_start
+```
+
+- 每卡 batch 1 × 4 卡，等效 batch 为 4，与单卡默认的“batch 1 × 累积 4 步”相同，超参数不用改，耗时约为单卡的 1/4。如果保留 `--gradient_accumulation_steps 4`，等效 batch 会变成 16。
+- 每张卡各持有一份完整模型，显存占用与单卡相同。验证和保存只在主卡上进行，期间其他卡会等待。
+- 如果多卡启动后卡住不动（消费级显卡在没有 NVLink 时较常见），在命令前加 `NCCL_P2P_DISABLE=1`。
 
 ## 训练方法
 

@@ -291,7 +291,7 @@ def main():
         log_with=args.report_to,
         project_dir=str(out_dir / "logs"),
     )
-    set_seed(args.seed)
+    set_seed(args.seed, device_specific=True)  # 多卡时每张卡的噪声与增广不同
     device = accelerator.device
     dtype = torch.bfloat16 if args.mixed_precision == "bf16" else torch.float32
 
