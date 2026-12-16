@@ -1,0 +1,12 @@
+# FLUX.2 klein 需要 diffusers 主分支（官方训练脚本要求 >=0.44.0.dev0）与 torch>=2.6
+torch>=2.6
+git+https://github.com/huggingface/diffusers.git
+transformers>=4.57
+accelerate>=1.2
+peft>=0.17
+safetensors
+pillow
+tqdm
+tensorboard
+# 可选：--use_8bit_adam
+# bitsandbytes
