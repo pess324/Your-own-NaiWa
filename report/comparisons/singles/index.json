@@ -1,0 +1,170 @@
+[
+ {
+  "name": "01-laugh__frog_057_p029_s01",
+  "edit_key": "01-laugh",
+  "prompt": "让图中的奶蛙双手捂住肚子，上半身微微前倾，嘴巴大张，嘴角高高扬起。原图中露出的眼睛完全笑闭，弯成向上的弧线，表现出笑得停不下来的样子。眼角和脸颊保持干爽。",
+  "source": "originals/frog_057_p029_s01.png",
+  "target": "edits/frog_057_p029_s01/01-laugh-seed271.png"
+ },
+ {
+  "name": "01-laugh__frog_125_p113_s01",
+  "edit_key": "01-laugh",
+  "prompt": "让图中的奶蛙双手捂住肚子，上半身微微前倾，嘴巴大张，嘴角高高扬起。原图中露出的眼睛完全笑闭，弯成向上的弧线，表现出笑得停不下来的样子。眼角和脸颊保持干爽。",
+  "source": "originals/frog_125_p113_s01.png",
+  "target": "edits/frog_125_p113_s01/01-laugh-seed271.png"
+ },
+ {
+  "name": "01-laugh__frog_130_p113_s06",
+  "edit_key": "01-laugh",
+  "prompt": "让图中的奶蛙双手捂住肚子，上半身微微前倾，嘴巴大张，嘴角高高扬起。原图中露出的眼睛完全笑闭，弯成向上的弧线，表现出笑得停不下来的样子。眼角和脸颊保持干爽。",
+  "source": "originals/frog_130_p113_s06.png",
+  "target": "edits/frog_130_p113_s06/01-laugh-seed42.png"
+ },
+ {
+  "name": "01-laugh__frog_184_p119_s06",
+  "edit_key": "01-laugh",
+  "prompt": "让图中的奶蛙双手捂住肚子，上半身微微前倾，嘴巴大张，嘴角高高扬起。原图中露出的眼睛完全笑闭，弯成向上的弧线，表现出笑得停不下来的样子。眼角和脸颊保持干爽。",
+  "source": "originals/frog_184_p119_s06.png",
+  "target": "edits/frog_184_p119_s06/01-laugh-seed137.png"
+ },
+ {
+  "name": "02-happy-tears__frog_057_p029_s01",
+  "edit_key": "02-happy-tears",
+  "prompt": "让图中的奶蛙笑出眼泪。嘴巴张开，嘴角明显上扬，脸颊抬起，露出的眼睛笑得眯成细缝。从可见的眼角流出几滴泪珠，沿着鼓起的脸颊滑落。泪珠只出现在露出的眼角和脸颊皮肤上。",
+  "source": "originals/frog_057_p029_s01.png",
+  "target": "edits/frog_057_p029_s01/02-happy-tears-seed42.png"
+ },
+ {
+  "name": "02-happy-tears__frog_125_p113_s01",
+  "edit_key": "02-happy-tears",
+  "prompt": "让图中的奶蛙笑出眼泪。嘴巴张开，嘴角明显上扬，脸颊抬起，露出的眼睛笑得眯成细缝。从可见的眼角流出几滴泪珠，沿着鼓起的脸颊滑落。泪珠只出现在露出的眼角和脸颊皮肤上。",
+  "source": "originals/frog_125_p113_s01.png",
+  "target": "edits/frog_125_p113_s01/02-happy-tears-seed271.png"
+ },
+ {
+  "name": "02-happy-tears__frog_130_p113_s06",
+  "edit_key": "02-happy-tears",
+  "prompt": "让图中的奶蛙笑出眼泪。嘴巴张开，嘴角明显上扬，脸颊抬起，露出的眼睛笑得眯成细缝。从可见的眼角流出几滴泪珠，沿着鼓起的脸颊滑落。泪珠只出现在露出的眼角和脸颊皮肤上。",
+  "source": "originals/frog_130_p113_s06.png",
+  "target": "edits/frog_130_p113_s06/02-happy-tears-seed42.png"
+ },
+ {
+  "name": "02-happy-tears__frog_184_p119_s06",
+  "edit_key": "02-happy-tears",
+  "prompt": "让图中的奶蛙笑出眼泪。嘴巴张开，嘴角明显上扬，脸颊抬起，露出的眼睛笑得眯成细缝。从可见的眼角流出几滴泪珠，沿着鼓起的脸颊滑落。泪珠只出现在露出的眼角和脸颊皮肤上。",
+  "source": "originals/frog_184_p119_s06.png",
+  "target": "edits/frog_184_p119_s06/02-happy-tears-seed271.png"
+ },
+ {
+  "name": "03-sad-tears__frog_057_p029_s01",
+  "edit_key": "03-sad-tears",
+  "prompt": "让图中的奶蛙略微低头，视线下垂，嘴角明显向下弯，嘴巴微张，神情委屈低落。露出的眼眶含泪，泪水从可见的眼角沿脸颊向下流。",
+  "source": "originals/frog_057_p029_s01.png",
+  "target": "edits/frog_057_p029_s01/03-sad-tears-seed42.png"
+ },
+ {
+  "name": "03-sad-tears__frog_125_p113_s01",
+  "edit_key": "03-sad-tears",
+  "prompt": "让图中的奶蛙略微低头，视线下垂，嘴角明显向下弯，嘴巴微张，神情委屈低落。露出的眼眶含泪，泪水从可见的眼角沿脸颊向下流。",
+  "source": "originals/frog_125_p113_s01.png",
+  "target": "edits/frog_125_p113_s01/03-sad-tears-seed137.png"
+ },
+ {
+  "name": "03-sad-tears__frog_130_p113_s06",
+  "edit_key": "03-sad-tears",
+  "prompt": "让图中的奶蛙略微低头，视线下垂，嘴角明显向下弯，嘴巴微张，神情委屈低落。露出的眼眶含泪，泪水从可见的眼角沿脸颊向下流。",
+  "source": "originals/frog_130_p113_s06.png",
+  "target": "edits/frog_130_p113_s06/03-sad-tears-seed137.png"
+ },
+ {
+  "name": "03-sad-tears__frog_184_p119_s06",
+  "edit_key": "03-sad-tears",
+  "prompt": "让图中的奶蛙略微低头，视线下垂，嘴角明显向下弯，嘴巴微张，神情委屈低落。露出的眼眶含泪，泪水从可见的眼角沿脸颊向下流。",
+  "source": "originals/frog_184_p119_s06.png",
+  "target": "edits/frog_184_p119_s06/03-sad-tears-seed137.png"
+ },
+ {
+  "name": "04-thinking__frog_057_p029_s01",
+  "edit_key": "04-thinking",
+  "prompt": "让图中的奶蛙用一只手轻轻扶住侧额，头略微向扶头的一侧倾斜，视线看向斜下方，嘴巴自然闭合。神情专注，像是在认真琢磨一件事。眼角和脸颊保持干爽。",
+  "source": "originals/frog_057_p029_s01.png",
+  "target": "edits/frog_057_p029_s01/04-thinking-seed42.png"
+ },
+ {
+  "name": "04-thinking__frog_125_p113_s01",
+  "edit_key": "04-thinking",
+  "prompt": "让图中的奶蛙用一只手轻轻扶住侧额，头略微向扶头的一侧倾斜，视线看向斜下方，嘴巴自然闭合。神情专注，像是在认真琢磨一件事。眼角和脸颊保持干爽。",
+  "source": "originals/frog_125_p113_s01.png",
+  "target": "edits/frog_125_p113_s01/04-thinking-seed137.png"
+ },
+ {
+  "name": "04-thinking__frog_130_p113_s06",
+  "edit_key": "04-thinking",
+  "prompt": "让图中的奶蛙用一只手轻轻扶住侧额，头略微向扶头的一侧倾斜，视线看向斜下方，嘴巴自然闭合。神情专注，像是在认真琢磨一件事。眼角和脸颊保持干爽。",
+  "source": "originals/frog_130_p113_s06.png",
+  "target": "edits/frog_130_p113_s06/04-thinking-seed42.png"
+ },
+ {
+  "name": "04-thinking__frog_184_p119_s06",
+  "edit_key": "04-thinking",
+  "prompt": "让图中的奶蛙用一只手轻轻扶住侧额，头略微向扶头的一侧倾斜，视线看向斜下方，嘴巴自然闭合。神情专注，像是在认真琢磨一件事。眼角和脸颊保持干爽。",
+  "source": "originals/frog_184_p119_s06.png",
+  "target": "edits/frog_184_p119_s06/04-thinking-seed137.png"
+ },
+ {
+  "name": "05-speechless__frog_057_p029_s01",
+  "edit_key": "05-speechless",
+  "prompt": "让图中的奶蛙上眼睑半垂，眼珠微微偏向一侧，嘴巴闭合并抿成一条平直的线。整体表情平静，带一点拿对方没办法的感觉。眼角和脸颊保持干爽。",
+  "source": "originals/frog_057_p029_s01.png",
+  "target": "edits/frog_057_p029_s01/05-speechless-seed271.png"
+ },
+ {
+  "name": "05-speechless__frog_125_p113_s01",
+  "edit_key": "05-speechless",
+  "prompt": "让图中的奶蛙上眼睑半垂，眼珠微微偏向一侧，嘴巴闭合并抿成一条平直的线。整体表情平静，带一点拿对方没办法的感觉。眼角和脸颊保持干爽。",
+  "source": "originals/frog_125_p113_s01.png",
+  "target": "edits/frog_125_p113_s01/05-speechless-seed42.png"
+ },
+ {
+  "name": "05-speechless__frog_130_p113_s06",
+  "edit_key": "05-speechless",
+  "prompt": "让图中的奶蛙上眼睑半垂，眼珠微微偏向一侧，嘴巴闭合并抿成一条平直的线。整体表情平静，带一点拿对方没办法的感觉。眼角和脸颊保持干爽。",
+  "source": "originals/frog_130_p113_s06.png",
+  "target": "edits/frog_130_p113_s06/05-speechless-seed42.png"
+ },
+ {
+  "name": "05-speechless__frog_184_p119_s06",
+  "edit_key": "05-speechless",
+  "prompt": "让图中的奶蛙上眼睑半垂，眼珠微微偏向一侧，嘴巴闭合并抿成一条平直的线。整体表情平静，带一点拿对方没办法的感觉。眼角和脸颊保持干爽。",
+  "source": "originals/frog_184_p119_s06.png",
+  "target": "edits/frog_184_p119_s06/05-speechless-seed137.png"
+ },
+ {
+  "name": "06-surprised__frog_057_p029_s01",
+  "edit_key": "06-surprised",
+  "prompt": "让图中的奶蛙双手抬起贴在头部两侧，手肘向外。露出的眼睛睁圆，目光看向前方，嘴巴张成明显的圆形，表现出难以置信的惊讶。眼角和脸颊保持干爽。",
+  "source": "originals/frog_057_p029_s01.png",
+  "target": "edits/frog_057_p029_s01/06-surprised-seed137.png"
+ },
+ {
+  "name": "06-surprised__frog_125_p113_s01",
+  "edit_key": "06-surprised",
+  "prompt": "让图中的奶蛙双手抬起贴在头部两侧，手肘向外。露出的眼睛睁圆，目光看向前方，嘴巴张成明显的圆形，表现出难以置信的惊讶。眼角和脸颊保持干爽。",
+  "source": "originals/frog_125_p113_s01.png",
+  "target": "edits/frog_125_p113_s01/06-surprised-seed137.png"
+ },
+ {
+  "name": "06-surprised__frog_130_p113_s06",
+  "edit_key": "06-surprised",
+  "prompt": "让图中的奶蛙双手抬起贴在头部两侧，手肘向外。露出的眼睛睁圆，目光看向前方，嘴巴张成明显的圆形，表现出难以置信的惊讶。眼角和脸颊保持干爽。",
+  "source": "originals/frog_130_p113_s06.png",
+  "target": "edits/frog_130_p113_s06/06-surprised-seed137.png"
+ },
+ {
+  "name": "06-surprised__frog_184_p119_s06",
+  "edit_key": "06-surprised",
+  "prompt": "让图中的奶蛙双手抬起贴在头部两侧，手肘向外。露出的眼睛睁圆，目光看向前方，嘴巴张成明显的圆形，表现出难以置信的惊讶。眼角和脸颊保持干爽。",
+  "source": "originals/frog_184_p119_s06.png",
+  "target": "edits/frog_184_p119_s06/06-surprised-seed137.png"
+ }
+]
