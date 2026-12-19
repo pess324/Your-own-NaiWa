@@ -1,0 +1,12 @@
+# Runtime dependencies matching Wang-Zekai/PKU-image-processing-2026fall (Gradio 4.x).
+# Used for local UI/demo execution and mock/remote-API testing without PyTorch/GPU.
+# For local GPU model inference (--backend local), also install dependencies from ../lora/requirements.txt.
+gradio==4.44.1
+numpy==1.26.4
+opencv-python==4.10.0.84
+pillow==10.4.0
+# Keep Gradio 4.x compatible with its web/API dependencies.
+huggingface-hub==0.25.2
+pydantic==2.10.6
+fastapi==0.112.2
+httpx==0.27.2

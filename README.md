@@ -20,3 +20,4 @@ pipe.load_lora_weights("ledeix/naiwa-flux2-klein-lora", adapter_name="naiwa")
 
 - 训练与推理代码：[`lora/`](lora/)
 - 训练结果报告（loss 曲线、checkpoint 选择、与原模型的生成对比）：[`report/`](report/)
+- 交互式展示网站（Gradio 4.44.1 前端与预留模型接口，含功能说明与接入教程）：[`web/`](web/)（接口接入指南见 [`web/INTEGRATION_GUIDE.md`](web/INTEGRATION_GUIDE.md)）
