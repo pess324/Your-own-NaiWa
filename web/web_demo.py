@@ -36,22 +36,120 @@ from UI import (
 )
 
 CUSTOM_CSS = """
+.gradio-container {
+    max-width: 1400px !important;
+    --body-background-fill: #fff5cc;
+    --block-background-fill: #fffdf5;
+    --input-background-fill: #fffef9;
+    --block-radius: 18px;
+    --block-border-color: #eadbac;
+    --block-shadow: 0 5px 20px rgba(126, 85, 14, .06);
+    --button-primary-background-fill: #f5bc25;
+    --button-primary-background-fill-hover: #e6a80e;
+    --button-primary-text-color: #3f2c12;
+    font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+body {
+    background: radial-gradient(ellipse at 0% 0%, #ffe27a 0, transparent 45%),
+                radial-gradient(ellipse at 100% 60%, #ffedaa 0, transparent 50%), #fff8df;
+    background-attachment: fixed;
+}
+.gradio-container { background: radial-gradient(ellipse at 0% 0%, #ffe58a 0, transparent 50%), #fff5d1 !important; padding: 20px !important; min-height: 100vh; }
+.gradio-container .prose { color: #49381f; }
+
+.naiwa-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 34px 38px;
+    margin: 12px 0 18px;
+    border-radius: 26px;
+    color: #493016;
+    background: radial-gradient(circle at 92% 10%, #fff5b9 0, transparent 35%),
+                linear-gradient(115deg, #ffdc59, #ffeb99);
+    border: 1px solid #f0ce65;
+    box-shadow: 0 12px 32px rgba(153, 103, 8, .12);
+}
+.naiwa-hero h1 {
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 750;
+    letter-spacing: -1.5px;
+    color: #4c3417;
+    line-height: 1.15;
+    margin: 0 0 12px;
+}
+.naiwa-hero p { color: #6d5025; max-width: 720px; margin: 0; line-height: 1.8; }
+.naiwa-hero strong { color: #79520d; font-weight: 600; }
 .naiwa-header {
-    padding: 12px 16px;
-    border-radius: 10px;
-    border: 1px solid rgba(148, 163, 184, 0.35);
-    margin-bottom: 8px;
+    padding: 14px 18px;
+    border-radius: 18px;
+    border: 1px solid var(--block-border-color);
+    background: var(--block-background-fill);
+    margin-bottom: 14px;
+}
+.naiwa-header .prose p { margin: 4px 0; }
+.gradio-container .tab-nav {
+    gap: 5px;
+    padding: 6px;
+    margin-bottom: 20px;
+    border: 1px solid var(--block-border-color);
+    background: var(--block-background-fill);
+    border-radius: 16px;
+    flex-wrap: wrap;
+}
+.gradio-container .tab-nav button {
+    border: 0 !important;
+    border-radius: 11px !important;
+    padding: 11px 17px;
+    transition: background .18s ease, color .18s ease;
+}
+.gradio-container .tab-nav button.selected {
+    background: #f5bc25 !important;
+    color: #493016 !important;
+    box-shadow: 0 3px 8px rgba(153, 103, 8, .15);
+}
+.gradio-container button.primary {
+    border: 0;
+    border-radius: 12px;
+    min-height: 44px;
+    box-shadow: 0 4px 10px rgba(153, 103, 8, .14);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.gradio-container button.primary:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(153, 103, 8, .22); }
+.gradio-container button:focus-visible { outline: 3px solid #d79d17; outline-offset: 3px; }
+.gradio-container .prose h2 { letter-spacing: -.4px; margin-top: 8px; }
+.gradio-container .gallery-item { border-radius: 12px !important; }
+.gradio-container input[type=range] { accent-color: #d49b0e; }
+.dark .gradio-container { --body-background-fill: #241d13; --block-background-fill: #30271a; --input-background-fill: #392f20; --block-border-color: #635033; }
+.dark .gradio-container .prose { color: #f3e5c3; }
+.dark body, body.dark { background: #241d13; }
+@media (max-width: 700px) {
+    .naiwa-hero { padding: 25px 22px; border-radius: 20px; }
+    .naiwa-header { padding: 10px; }
+    .gradio-container .tab-nav button { padding: 9px 11px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .gradio-container button { transition: none !important; transform: none !important; }
 }
 """
 
 
 def build_demo() -> gr.Blocks:
     """构建完整的 Your-own-NaiWa 多标签页 Gradio 应用（便于测试或被外部挂载）。"""
-    with gr.Blocks(title="Your-own-NaiWa — 奶蛙指令表情编辑大作业展示系统", css=CUSTOM_CSS) as demo:
-        gr.Markdown(
-            "# Your-own-NaiWa · 奶蛙表情指令编辑大作业展示系统\n"
-            "基于 **FLUX.2-klein-base-4B** 与自研 LoRA（`ledeix/naiwa-flux2-klein-lora`），"
-            "输入任意奶蛙表情包与编辑指令，在保持角色外观、材质与场景一致的前提下完成 6 类表情动作编辑。"
+    with gr.Blocks(title="Your-own-NaiWa — 奶蛙指令表情编辑大作业展示系统", css=CUSTOM_CSS,
+        theme=gr.themes.Soft(primary_hue="amber", secondary_hue="yellow", neutral_hue="stone"),
+        js="""() => {
+            if (!new URLSearchParams(window.location.search).has('__theme')) {
+                document.documentElement.classList.remove('dark');
+                document.body.classList.remove('dark');
+            }
+        }""",
+    ) as demo:
+        gr.HTML(
+            '<header class="naiwa-hero">'
+            '<h1>Your-own-NaiWa</h1>'
+            '<p><strong>奶蛙表情创作室</strong>　选择角色，切换表情，配上你的心情。<br>'
+            '从单张编辑到整套表情包，预览、对比并导出作品。</p>'
+            '</header>'
         )
         with gr.Row(elem_classes=["naiwa-header"]):
             with gr.Column(scale=8):
@@ -67,15 +165,15 @@ def build_demo() -> gr.Blocks:
         )
 
         with gr.Tabs() as main_tabs:
-            with gr.TabItem("1. 单图表情编辑", id="tab_single"):
+            with gr.TabItem("单图编辑", id="tab_single"):
                 single_refs = create_demo_single_edit(function_single_edit)
-            with gr.TabItem("2. 六连表情包生成", id="tab_pack"):
+            with gr.TabItem("六连表情包", id="tab_pack"):
                 create_demo_sticker_pack(function_sticker_pack)
-            with gr.TabItem("3. 基座 vs LoRA 对比", id="tab_compare"):
+            with gr.TabItem("模型对比", id="tab_compare"):
                 create_demo_ab_compare(function_ab_compare)
-            with gr.TabItem("4. 训练报告与测试集展示", id="tab_report"):
+            with gr.TabItem("实验报告", id="tab_report"):
                 create_demo_report_showcase(function_report_browser)
-            with gr.TabItem("5. 预处理与表情包工具箱", id="tab_toolkit"):
+            with gr.TabItem("图片工具箱", id="tab_toolkit"):
                 toolkit_refs = create_demo_image_toolkit(function_image_toolkit)
 
         # 跨标签页联动：标准化预处理 -> 单图编辑；单图编辑结果 -> 表情包配字
