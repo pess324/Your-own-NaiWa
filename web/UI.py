@@ -56,7 +56,7 @@ def create_demo_single_edit(process: Callable[..., Any]) -> dict[str, Any]:
     default_img = _default_sample_image()
     default_edit = EDIT_KEYS[0]
 
-    gr.Markdown("## 模块一：奶蛙单图指令编辑（FLUX.2-klein-base-4B + LoRA）")
+    gr.Markdown("## 让奶蛙换个心情")
     gr.Markdown(
         "上传一张奶蛙图片（推荐**白底、单角色居中**）或点击下方内置测试集样例，选择 6 种标准表情之一或输入中/英文自然语言指令。"
         "模型会在尽量保持角色材质、服装与背景的前提下，只重绘表情与手部动作。"
@@ -274,9 +274,9 @@ def create_demo_sticker_pack(process: Callable[..., Any]) -> dict[str, Any]:
     sample_gallery_items, sample_ids = load_sample_gallery()
     default_img = _default_sample_image()
 
-    gr.Markdown("## 模块二：一键生成奶蛙六连表情包")
+    gr.Markdown("## 一张底图，一套表情")
     gr.Markdown(
-        "对应部署教程中的批量生成脚本 `naiwa_edit.py`：输入一张奶蛙底图，按所勾选的表情批量生成整套角色一致的表情包，"
+        "选择奶蛙底图和需要的表情，预览整套结果，"
         "同时输出网格拼图总览与包含全部无损 PNG 及 `manifest.json` 的 ZIP 压缩包。"
     )
 
